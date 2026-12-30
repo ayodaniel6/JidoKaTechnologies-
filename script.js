@@ -111,7 +111,7 @@ if (contactForm) {
       if (json.success) {
         btn.textContent = 'Message Sent ✓';
         btn.style.background = '#16a34a';
-        status.textContent = 'Thank you! I\'ll be in touch soon.';
+        status.textContent = 'Thank you! We\'ll be in touch soon.';
         status.style.color = '#16a34a';
         contactForm.reset();
       } else {

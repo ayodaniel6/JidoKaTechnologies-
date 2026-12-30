@@ -6,7 +6,7 @@
   <title>Jidoka Technologies | AI-Powered Proof of Concepts</title>
   <meta name="description" content="Jidoka Technologies builds AI-powered software Proof of Concepts for micro and small businesses — validate your idea with real users in 30 days. Fixed price, you own the code, sprints from $2,000 CAD." />
 
-  <link rel="stylesheet" href="style.css?v=20261230" />
+  <link rel="stylesheet" href="style.css?v=20261230b" />
   <link rel="icon" type="image/svg+xml" href="images/ea-logo.svg" />
 
   <!-- Open Graph -->
@@ -24,280 +24,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
-  <!-- Company-specific styles (not covered by shared style.css) -->
-  <style>
-    /* Tighter vertical rhythm for this page (~40% less than the shared 96px) */
-    .section { padding: 58px 0; }
-    .section-header { margin-bottom: 36px; }
-
-    /* ===== HERO TRUST CHIPS ===== */
-    .trust-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 12px;
-      margin: 4px 0 32px;
-    }
-    .trust-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 50px;
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 600;
-      -webkit-backdrop-filter: blur(4px);
-      backdrop-filter: blur(4px);
-    }
-    .trust-chip i { color: #7dd3fc; font-size: 0.9rem; }
-
-    /* ===== APPS WE'VE BUILT ===== */
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .app-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transition: all var(--transition);
-    }
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--teal);
-    }
-    .app-logo {
-      background: var(--white);
-      border-bottom: 1px solid var(--gray-200);
-      padding: 20px 24px;
-    }
-    .app-logo img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
-    .app-body { padding: 20px 24px 24px; }
-    .app-body h3 { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-    .app-body p { color: var(--gray-600); font-size: 0.95rem; margin-bottom: 10px; }
-    .app-link { color: var(--teal); font-size: 0.85rem; font-weight: 600; }
-    .app-link i { font-size: 0.75rem; margin-left: 4px; }
-
-    /* ===== SPRINT PRICING HIGHLIGHT ===== */
-    .pricing-highlight {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px 20px;
-      max-width: 760px;
-      margin: 0 auto 32px;
-      padding: 22px 28px;
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      color: var(--white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-    .pricing-highlight i.hl-bolt { color: var(--teal); font-size: 1.25rem; }
-    .pricing-highlight span { font-size: 1.02rem; }
-    .pricing-highlight strong { color: #7dd3fc; font-weight: 800; }
-    .pricing-highlight .hl-amount {
-      font-size: 2rem;
-      font-weight: 900;
-      color: #7dd3fc;
-      line-height: 1;
-      letter-spacing: -0.5px;
-      white-space: nowrap;
-    }
-    .pricing-highlight .hl-amount small { font-size: 0.95rem; font-weight: 700; opacity: 0.85; }
-    .pricing-highlight .btn { white-space: nowrap; }
-
-    @media (max-width: 768px) {
-      .pricing-highlight { flex-direction: column; gap: 12px; padding: 26px 22px; }
-      .pricing-highlight .hl-amount { font-size: 2.5rem; }
-    }
-
-    /* ===== PRICING CARDS ===== */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-    .pricing-card {
-      position: relative;
-      background: var(--white);
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      display: flex;
-      flex-direction: column;
-      transition: all var(--transition);
-    }
-    .pricing-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--teal);
-    }
-    .pricing-card.featured {
-      border: 2px solid var(--teal);
-      box-shadow: var(--shadow-lg);
-    }
-    .pricing-flag {
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--teal);
-      color: var(--white);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 5px 16px;
-      border-radius: 50px;
-      white-space: nowrap;
-    }
-    .pricing-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal-dark);
-    }
-    .pricing-price {
-      font-size: 2.4rem;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1;
-      margin: 14px 0 4px;
-    }
-    .pricing-price span {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gray-400);
-    }
-    .pricing-desc {
-      font-size: 0.9rem;
-      color: var(--gray-600);
-      line-height: 1.6;
-      margin-bottom: 22px;
-      min-height: 44px;
-    }
-    .pricing-features {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 28px;
-      flex: 1;
-    }
-    .pricing-features li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.9rem;
-      color: var(--gray-600);
-      line-height: 1.4;
-    }
-    .pricing-features i { color: #16a34a; font-size: 0.82rem; margin-top: 4px; flex-shrink: 0; }
-    .pricing-card .btn { width: 100%; justify-content: center; }
-    .pricing-note {
-      text-align: center;
-      color: var(--gray-400);
-      font-size: 0.85rem;
-      line-height: 1.6;
-      margin-top: 32px;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    @media (max-width: 900px) {
-      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
-    }
-
-    /* ===== INCLUDED / GUARANTEES ===== */
-    .included-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--navy);
-    }
-    .included-card i { color: #16a34a; font-size: 1.1rem; flex-shrink: 0; }
-
-    /* ===== FAQ ===== */
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .faq-item {
-      border: 1px solid var(--gray-200);
-      border-radius: var(--radius);
-      background: var(--white);
-      overflow: hidden;
-      transition: border-color var(--transition);
-    }
-    .faq-item.open { border-color: var(--teal); }
-    .faq-q {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      width: 100%;
-      text-align: left;
-      padding: 18px 22px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy);
-      font-family: inherit;
-    }
-    .faq-q i {
-      color: var(--teal);
-      transition: transform var(--transition);
-      flex-shrink: 0;
-      font-size: 0.9rem;
-    }
-    .faq-item.open .faq-q i { transform: rotate(180deg); }
-    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.32s ease; }
-    .faq-a p { padding: 0 22px 20px; color: var(--gray-600); line-height: 1.65; font-size: 0.94rem; }
-    .faq-item.open .faq-a { max-height: 500px; }
-
-    /* ===== CLOSING CTA BAND ===== */
-    .cta-band {
-      background: linear-gradient(135deg, var(--navy), var(--navy-light));
-      border-radius: var(--radius-lg);
-      padding: 52px 36px;
-      text-align: center;
-      color: #fff;
-      max-width: 900px;
-      margin: 0 auto;
-      box-shadow: var(--shadow-lg);
-    }
-    .cta-band h2 { font-size: 2rem; margin-bottom: 14px; color: #fff; line-height: 1.2; }
-    .cta-band p { color: rgba(255,255,255,0.82); max-width: 560px; margin: 0 auto 28px; line-height: 1.6; }
-    .cta-band .btn { margin: 0 auto; }
-    @media (max-width: 768px) {
-      .cta-band { padding: 40px 22px; }
-      .cta-band h2 { font-size: 1.55rem; }
-    }
-  </style>
   <!-- Start the hero photo download straight away -->
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="preload" as="image" href="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=70" fetchpriority="high" />
   <!-- Pre-load site pages when a visitor hovers or taps a link, so moving between pages feels instant -->
   <script type="speculationrules">
   {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*\\?*"}}]},"eagerness":"moderate"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Jidoka Technologies","url":"https://jidokatechnologies.com/","logo":"https://jidokatechnologies.com/images/ea-logo.svg","description":"AI-powered software proofs of concept for micro and small businesses.","email":"founder@emmanuelademuwagun.org","founder":{"@type":"Person","name":"Emmanuel Ademuwagun"},"address":{"@type":"PostalAddress","addressLocality":"Victoria","addressRegion":"BC","addressCountry":"CA"}}
   </script>
 </head>
 <body>
@@ -316,7 +51,7 @@
         <a href="#process">Process</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a href="https://www.emmanuelademuwagun.org/foundation/">Foundation</a>
+        <a href="about/">About</a>
       </nav>
       <a href="#contact" class="btn btn-primary nav-cta">Book A Discovery Call</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
@@ -333,7 +68,7 @@
     <a href="#process" class="mobile-link">Process</a>
     <a href="#pricing" class="mobile-link">Pricing</a>
     <a href="#faq" class="mobile-link">FAQ</a>
-    <a href="https://www.emmanuelademuwagun.org/foundation/" class="mobile-link">Foundation</a>
+    <a href="about/" class="mobile-link">About</a>
     <a href="#contact" class="btn btn-primary">Book A Discovery Call</a>
   </div>
 
@@ -344,7 +79,7 @@
       <div class="hero-overlay"></div>
     </div>
     <div class="container hero-content">
-      <span class="hero-badge">🇨🇦 Jidoka Technologies · Based in Canada</span>
+      <span class="hero-badge"><i class="fab fa-canadian-maple-leaf"></i> Jidoka Technologies · Based in Canada</span>
       <h1 class="hero-title">AI-Powered Proof of Concepts.<br />Delivered in 30 Days.</h1>
       <p class="hero-sub">We help micro and small businesses turn an idea into working software your real users can try — fast. Using AI-powered development, we validate your idea before you invest in a full build, and you keep every line of code you pay for.</p>
       <div class="trust-chips">
@@ -423,6 +158,7 @@
             <span>Pilot Ready</span>
           </div>
         </div>
+        <a href="about/" class="btn btn-primary" style="margin-top: 28px">Read Our Company Profile</a>
       </div>
     </div>
   </section>
@@ -435,7 +171,7 @@
         <h2 class="section-title">What We Build</h2>
         <p class="section-desc">Practical software that validates ideas, streamlines operations, and automates the work slowing your team down.</p>
       </div>
-      <div class="programs-grid">
+      <div class="programs-grid grid-2">
         <div class="program-card">
           <div class="program-icon"><i class="fa fa-diagram-project"></i></div>
           <h3>Workflow Automation</h3>
@@ -468,7 +204,7 @@
         <h2 class="section-title">Apps We've Built</h2>
         <p class="section-desc">Live products built and launched by Jidoka Technologies.</p>
       </div>
-      <div class="apps-grid">
+      <div class="apps-grid apps-single">
         <a href="https://bladdersense.com" class="app-card" target="_blank" rel="noopener">
           <div class="app-logo">
             <img src="images/bladdersense-logo.webp" alt="BladderSense — Better Days. Better Nights." width="1151" height="577" loading="lazy" />
@@ -526,7 +262,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-icon"><i class="fa fa-users"></i></div>
-          <div class="stat-num" data-target="100" data-suffix="+">0</div>
+          <div class="stat-num" data-target="100" data-suffix="">0</div>
           <div class="stat-label">Maximum Pilot Users</div>
         </div>
         <div class="stat-card">
@@ -619,7 +355,7 @@
         </div>
 
       </div>
-      <p class="pricing-note">All figures in Canadian dollars (CAD), fixed-scope on a milestone-based schedule. Applicable taxes (GST/HST/PST) are additional. Source code ownership, deployment, and documentation are included with every engagement. Final scope and quote are confirmed after a short discovery call.</p>
+      <p class="pricing-note">All figures in Canadian dollars (CAD), fixed-scope on a milestone-based schedule. Applicable taxes (GST/HST/PST) are additional. Source code ownership, deployment, and documentation are included with every engagement. The Targeted PoC takes about 6 weeks because of its larger scope. Final scope and quote are confirmed after a short discovery call.</p>
     </div>
   </section>
 
@@ -694,11 +430,11 @@
         <input type="hidden" name="from_name" value="Jidoka Technologies Website" />
         <input type="checkbox" name="botcheck" style="display:none" />
         <div class="form-row">
-          <input type="text" name="name" placeholder="Your name" class="form-input" required />
-          <input type="email" name="email" placeholder="Email address" class="form-input" required />
+          <input type="text" name="name" aria-label="Your name" placeholder="Your name" class="form-input" required />
+          <input type="email" name="email" aria-label="Email address" placeholder="Email address" class="form-input" required />
         </div>
-        <input type="text" name="subject_line" placeholder="What would you like to build?" class="form-input" />
-        <textarea name="message" placeholder="Tell us about your idea..." class="form-input form-textarea" rows="5" maxlength="499" required></textarea>
+        <input type="text" name="subject_line" aria-label="What would you like to build?" placeholder="What would you like to build?" class="form-input" />
+        <textarea name="message" aria-label="Tell us about your idea" placeholder="Tell us about your idea..." class="form-input form-textarea" rows="5" maxlength="499" required></textarea>
         <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
         <p class="form-status" id="form-status"></p>
       </form>
@@ -714,6 +450,7 @@
       </div>
       <div class="footer-col">
         <h4>Company</h4>
+        <a href="about/">About Us</a>
         <a href="#why">Why a PoC</a>
         <a href="#services">Services</a>
         <a href="#apps">Apps</a>
@@ -736,12 +473,12 @@
       <p>© 2026 Jidoka Technologies. All Rights Reserved.</p>
       <div class="footer-legal">
         <a href="privacy/">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
+        <a href="terms/">Terms of Use</a>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=20261230"></script>
+  <script src="script.js?v=20261230b"></script>
   <!-- FAQ accordion -->
   <script>
     document.querySelectorAll('.faq-q').forEach(function (q) {
